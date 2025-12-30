@@ -23,10 +23,10 @@ export class CommunityArchiveMCP extends McpAgent<Env> {
       this.env.SUPABASE_KEY
     );
 
-    // Tool: Search tweets by keyword
+    // Tool: Search the archive
     this.server.tool(
-      "search_tweets",
-      "Search tweets across all archived users by keyword or phrase",
+      "search-archive",
+      "Search the Community Archive for tweets matching a keyword or phrase. Returns tweets from all archived Twitter users.",
       {
         query: z.string().describe("Search query (keyword, phrase, or hashtag)"),
         limit: z.number().min(1).max(50).default(20).describe("Maximum results to return"),
@@ -83,10 +83,10 @@ export class CommunityArchiveMCP extends McpAgent<Env> {
       }
     );
 
-    // Tool: Get user profile
+    // Tool: Look up a profile
     this.server.tool(
-      "get_user_profile",
-      "Get profile information for a specific Twitter username",
+      "lookup-profile",
+      "Look up a Twitter user's profile in the Community Archive. Returns bio, location, website, and account details.",
       {
         username: z.string().describe("Twitter username (without @)"),
       },
@@ -129,10 +129,10 @@ export class CommunityArchiveMCP extends McpAgent<Env> {
       }
     );
 
-    // Tool: Get user tweets
+    // Tool: Browse a user's tweet history
     this.server.tool(
-      "get_user_tweets",
-      "Get tweets from a specific user in the archive",
+      "browse-user-history",
+      "Browse a specific user's tweet history from the Community Archive. Returns their tweets in reverse chronological order.",
       {
         username: z.string().describe("Twitter username (without @)"),
         limit: z.number().min(1).max(100).default(20).describe("Maximum tweets to return"),
@@ -186,10 +186,10 @@ export class CommunityArchiveMCP extends McpAgent<Env> {
       }
     );
 
-    // Tool: List archived users
+    // Tool: Discover users in the archive
     this.server.tool(
-      "list_archived_users",
-      "List all users available in the Community Archive",
+      "discover-users",
+      "Discover which Twitter users are in the Community Archive. Can filter by username to find specific people.",
       {
         limit: z.number().min(1).max(200).default(50).describe("Maximum users to return"),
         search: z.string().optional().describe("Optional: filter usernames containing this string"),
@@ -262,10 +262,10 @@ export default {
             mcp: "/mcp",
           },
           tools: [
-            "search_tweets - Search tweets by keyword",
-            "get_user_profile - Get user profile info",
-            "get_user_tweets - Get tweets from a user",
-            "list_archived_users - List all archived users",
+            "search-archive - Search tweets across the archive",
+            "lookup-profile - Look up a user's profile",
+            "browse-user-history - Browse a user's tweets",
+            "discover-users - Find who's in the archive",
           ],
         }, null, 2),
         {
