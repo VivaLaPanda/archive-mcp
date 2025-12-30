@@ -1,0 +1,17 @@
+name = "community-archive-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SUPABASE_URL = "https://fabxmporizzqflnftavs.supabase.co"
+
+# Secret: Set via `wrangler secret put SUPABASE_KEY`
+
+[[durable_objects.bindings]]
+name = "MCP_OBJECT"
+class_name = "CommunityArchiveMCP"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CommunityArchiveMCP"]
